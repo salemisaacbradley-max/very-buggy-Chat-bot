@@ -24,8 +24,9 @@ def get_files_info(working_directory: str, directory: str = ".") -> str:
         all_together = "\n".join(result)
         print(f"Result for {target_dir} directory")
         print(all_together)
+        return all_together
         #return f'Success: "{target_dir}" is within the working directory'
-        
+
 schema_get_files_info = types.FunctionDeclaration(
     name="get_files_info",
     description="Lists files in a specified directory relative to the working directory, providing file size and directory status",
