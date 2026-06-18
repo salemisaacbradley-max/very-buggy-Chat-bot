@@ -1,6 +1,7 @@
 import os
 import subprocess
 from config import TIME_OUT
+from google.genai import types
 
 def run_python_file(
     working_directory: str, file_path: str, args: list[str] | None = None
@@ -40,3 +41,23 @@ def run_python_file(
                 return "\n".join(output)
     except Exception as e:
         return f"Error: executing file {e}"
+    
+schema_run_python_file = types.FunctionDeclaration(
+    name="run_python_file",
+    description="Runs a python file within the working directory",
+    parameters=types.Schema(
+        type=types.Type.OBJECT,
+        properties={
+            "file_path": types.Schema(
+                type=types.Type.STRING,
+                description="file that is within the working dictionary or subdictionaries of the working dictionary",
+            ),
+            "args": types.Schema(
+                type=types.Type.ARRAY,
+                items=types.Schema(type=types.Type.STRING),
+                description="optional modifiers to mutate the result"
+            ),
+        },
+    required=["file_path"]
+    ),
+)  
